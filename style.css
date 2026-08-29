@@ -5,6 +5,7 @@
     font-family: Arial, sans-serif;
 }
 
+
 body {
     background: #eef1f5;
     min-height: 100vh;
@@ -12,14 +13,16 @@ body {
     transition: 0.3s;
 }
 
+
 .app {
-    max-width: 900px;
+    max-width: 950px;
     margin: auto;
     background: white;
     padding: 30px;
     border-radius: 15px;
     box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
 }
+
 
 /* Header */
 
@@ -30,14 +33,17 @@ header {
     margin-bottom: 25px;
 }
 
+
 header h1 {
     font-size: 32px;
 }
+
 
 header p {
     color: #666;
     margin-top: 5px;
 }
+
 
 .theme-btn {
     border: none;
@@ -49,11 +55,40 @@ header p {
 }
 
 
+/* Notification */
+
+.notification {
+    display: none;
+    padding: 15px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    font-weight: bold;
+}
+
+
+.notification.show {
+    display: block;
+}
+
+
+.notification.today {
+    background: #fff0c2;
+    border-left: 5px solid #e0a800;
+}
+
+
+.notification.overdue {
+    background: #ffdede;
+    border-left: 5px solid #d00000;
+}
+
+
 /* Search */
 
 .search-box {
     margin-bottom: 15px;
 }
+
 
 .search-box input {
     width: 100%;
@@ -64,13 +99,14 @@ header p {
 }
 
 
-/* Task Form */
+/* Form */
 
 .task-form {
     display: grid;
     grid-template-columns: 2fr 1fr 1fr 1fr auto;
     gap: 10px;
 }
+
 
 .task-form input,
 .task-form select {
@@ -80,6 +116,7 @@ header p {
     font-size: 14px;
 }
 
+
 #addBtn {
     border: none;
     background: #333;
@@ -88,6 +125,7 @@ header p {
     border-radius: 7px;
     cursor: pointer;
 }
+
 
 #addBtn:hover {
     background: #555;
@@ -100,7 +138,9 @@ header p {
     display: flex;
     gap: 10px;
     margin: 25px 0;
+    flex-wrap: wrap;
 }
+
 
 .filter {
     border: none;
@@ -109,6 +149,7 @@ header p {
     cursor: pointer;
     background: #eeeeee;
 }
+
 
 .filter.active {
     background: #333;
@@ -124,6 +165,7 @@ header p {
     gap: 12px;
 }
 
+
 .task {
     display: flex;
     justify-content: space-between;
@@ -134,24 +176,71 @@ header p {
     border-left: 5px solid #333;
 }
 
+
+.task.today {
+    border-left: 5px solid #e0a800;
+}
+
+
+.task.overdue {
+    border-left: 5px solid #d00000;
+}
+
+
+.task.completed {
+    border-left: 5px solid #267326;
+}
+
+
 .task-info {
     flex: 1;
 }
+
 
 .task-title {
     font-size: 18px;
     font-weight: bold;
 }
 
+
 .task.completed .task-title {
     text-decoration: line-through;
     color: #888;
 }
 
+
 .task-details {
     margin-top: 8px;
     color: #777;
     font-size: 13px;
+}
+
+
+.status {
+    display: inline-block;
+    margin-top: 8px;
+    padding: 5px 9px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+
+.status.today {
+    background: #fff0c2;
+    color: #8a5a00;
+}
+
+
+.status.overdue {
+    background: #ffdede;
+    color: #a00000;
+}
+
+
+.status.completed {
+    background: #ddf5dd;
+    color: #267326;
 }
 
 
@@ -165,15 +254,18 @@ header p {
     margin-left: 5px;
 }
 
+
 .high {
     background: #ffdddd;
     color: #a00000;
 }
 
+
 .medium {
     background: #fff0cc;
     color: #8a5a00;
 }
+
 
 .low {
     background: #ddf5dd;
@@ -186,7 +278,9 @@ header p {
 .task-actions {
     display: flex;
     gap: 7px;
+    flex-wrap: wrap;
 }
+
 
 .task-actions button {
     border: none;
@@ -195,13 +289,21 @@ header p {
     cursor: pointer;
 }
 
+
 .complete-btn {
     background: #ddd;
 }
 
+
 .edit-btn {
     background: #ddd;
 }
+
+
+.email-btn {
+    background: #e6e6e6;
+}
+
 
 .delete-btn {
     background: #333;
@@ -213,10 +315,11 @@ header p {
 
 .stats {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(4, 1fr);
     gap: 15px;
     margin-top: 25px;
 }
+
 
 .stat {
     text-align: center;
@@ -225,9 +328,11 @@ header p {
     border-radius: 10px;
 }
 
+
 .stat h3 {
     font-size: 25px;
 }
+
 
 .stat p {
     color: #777;
@@ -256,13 +361,16 @@ body.dark {
     color: white;
 }
 
+
 body.dark .app {
     background: #242424;
 }
 
+
 body.dark header p {
     color: #bbb;
 }
+
 
 body.dark input,
 body.dark select {
@@ -271,23 +379,28 @@ body.dark select {
     border-color: #555;
 }
 
+
 body.dark .search-box input {
     background: #333;
     color: white;
 }
 
+
 body.dark .task {
     background: #333;
 }
+
 
 body.dark .stat {
     background: #333;
 }
 
+
 body.dark .filter {
     background: #444;
     color: white;
 }
+
 
 body.dark .theme-btn {
     background: #444;
@@ -302,21 +415,35 @@ body.dark .theme-btn {
         grid-template-columns: 1fr;
     }
 
+
     .task {
         flex-direction: column;
         align-items: flex-start;
         gap: 15px;
     }
 
+
     .task-actions {
         width: 100%;
     }
+
 
     header h1 {
         font-size: 25px;
     }
 
+
+    .stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+
+@media (max-width: 450px) {
+
     .stats {
         grid-template-columns: 1fr;
     }
+
 }

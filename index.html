@@ -1,10 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Task Manager</title>
+    <title>Smart Task Manager</title>
 
     <link rel="stylesheet" href="style.css">
 </head>
@@ -16,25 +17,31 @@
         <!-- Header -->
         <header>
             <div>
-                <h1>✅ Task Manager</h1>
-                <p>Organize your work and stay productive</p>
+                <h1>✅ Smart Task Manager</h1>
+                <p>Organize your work and never miss a deadline</p>
             </div>
 
             <button id="themeBtn" class="theme-btn">🌙</button>
         </header>
 
 
+        <!-- Notification -->
+        <div id="notification" class="notification"></div>
+
+
         <!-- Search -->
         <div class="search-box">
+
             <input
                 type="text"
                 id="searchInput"
                 placeholder="🔍 Search tasks..."
             >
+
         </div>
 
 
-        <!-- Add Task -->
+        <!-- Add Task Form -->
         <div class="task-form">
 
             <input
@@ -44,21 +51,35 @@
             >
 
             <select id="categoryInput">
+
                 <option value="College">College</option>
                 <option value="Work">Work</option>
                 <option value="Personal">Personal</option>
                 <option value="Other">Other</option>
+
             </select>
+
 
             <select id="priorityInput">
+
                 <option value="Low">Low Priority</option>
-                <option value="Medium" selected>Medium Priority</option>
+                <option value="Medium" selected>
+                    Medium Priority
+                </option>
                 <option value="High">High Priority</option>
+
             </select>
 
-            <input type="date" id="dateInput">
 
-            <button id="addBtn">+ Add Task</button>
+            <input
+                type="date"
+                id="dateInput"
+            >
+
+
+            <button id="addBtn">
+                + Add Task
+            </button>
 
         </div>
 
@@ -66,22 +87,34 @@
         <!-- Filters -->
         <div class="filters">
 
-            <button class="filter active" data-filter="all">
+            <button
+                class="filter active"
+                data-filter="all">
                 All
             </button>
 
-            <button class="filter" data-filter="pending">
+            <button
+                class="filter"
+                data-filter="pending">
                 Pending
             </button>
 
-            <button class="filter" data-filter="completed">
+            <button
+                class="filter"
+                data-filter="completed">
                 Completed
+            </button>
+
+            <button
+                class="filter"
+                data-filter="overdue">
+                🔴 Overdue
             </button>
 
         </div>
 
 
-        <!-- Tasks -->
+        <!-- Task List -->
         <div id="taskList" class="task-list"></div>
 
 
@@ -93,29 +126,39 @@
                 <p>Total Tasks</p>
             </div>
 
+
             <div class="stat">
                 <h3 id="pendingTasks">0</h3>
                 <p>Pending</p>
             </div>
+
 
             <div class="stat">
                 <h3 id="completedTasks">0</h3>
                 <p>Completed</p>
             </div>
 
+
+            <div class="stat">
+                <h3 id="overdueTasks">0</h3>
+                <p>Overdue</p>
+            </div>
+
         </div>
 
 
         <!-- Clear -->
-        <button id="clearBtn" class="clear-btn">
+        <button
+            id="clearBtn"
+            class="clear-btn">
             🗑️ Clear All Tasks
         </button>
 
     </div>
 
 
-    <!-- JavaScript -->
     <script src="script.js"></script>
 
 </body>
+
 </html>

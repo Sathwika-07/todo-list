@@ -3,25 +3,93 @@ let tasks = JSON.parse(localStorage.getItem("tasks")) || [];
 let currentFilter = "all";
 
 
-// Get elements
+// Elements
 
-const taskInput = document.getElementById("taskInput");
-const categoryInput = document.getElementById("categoryInput");
-const priorityInput = document.getElementById("priorityInput");
-const dateInput = document.getElementById("dateInput");
+const taskInput =
+    document.getElementById("taskInput");
 
-const addBtn = document.getElementById("addBtn");
-const taskList = document.getElementById("taskList");
+const categoryInput =
+    document.getElementById("categoryInput");
 
-const searchInput = document.getElementById("searchInput");
+const priorityInput =
+    document.getElementById("priorityInput");
 
-const totalTasks = document.getElementById("totalTasks");
-const pendingTasks = document.getElementById("pendingTasks");
-const completedTasks = document.getElementById("completedTasks");
+const dateInput =
+    document.getElementById("dateInput");
 
-const clearBtn = document.getElementById("clearBtn");
+const addBtn =
+    document.getElementById("addBtn");
 
-const themeBtn = document.getElementById("themeBtn");
+const taskList =
+    document.getElementById("taskList");
+
+const searchInput =
+    document.getElementById("searchInput");
+
+const totalTasks =
+    document.getElementById("totalTasks");
+
+const pendingTasks =
+    document.getElementById("pendingTasks");
+
+const completedTasks =
+    document.getElementById("completedTasks");
+
+const overdueTasks =
+    document.getElementById("overdueTasks");
+
+const clearBtn =
+    document.getElementById("clearBtn");
+
+const themeBtn =
+    document.getElementById("themeBtn");
+
+const notification =
+    document.getElementById("notification");
+
+
+// Get today's date
+
+function getToday() {
+
+    const today = new Date();
+
+    const year = today.getFullYear();
+
+    const month =
+        String(today.getMonth() + 1).padStart(2, "0");
+
+    const day =
+        String(today.getDate()).padStart(2, "0");
+
+    return `${year}-${month}-${day}`;
+}
+
+
+// Check task status
+
+function getTaskStatus(task) {
+
+    if (task.completed) {
+        return "completed";
+    }
+
+    if (!task.date) {
+        return "normal";
+    }
+
+    const today = getToday();
+
+    if (task.date === today) {
+        return "today";
+    }
+
+    if (task.date < today) {
+        return "overdue";
+    }
+
+    return "normal";
+}
 
 
 // Display tasks
@@ -30,22 +98,47 @@ function displayTasks() {
 
     taskList.innerHTML = "";
 
-    let searchText = searchInput.value.toLowerCase();
+    const searchText =
+        searchInput.value.toLowerCase();
 
-    let filteredTasks = tasks.filter(task => {
 
-        let matchesSearch =
-            task.text.toLowerCase().includes(searchText);
+    const filteredTasks = tasks.filter(task => {
+
+        const matchesSearch =
+            task.text.toLowerCase()
+                .includes(searchText);
+
+
+        const status =
+            getTaskStatus(task);
+
 
         let matchesFilter = true;
 
+
         if (currentFilter === "pending") {
-            matchesFilter = !task.completed;
+
+            matchesFilter =
+                !task.completed;
+
         }
 
+
         if (currentFilter === "completed") {
-            matchesFilter = task.completed;
+
+            matchesFilter =
+                task.completed;
+
         }
+
+
+        if (currentFilter === "overdue") {
+
+            matchesFilter =
+                status === "overdue";
+
+        }
+
 
         return matchesSearch && matchesFilter;
 
@@ -55,26 +148,88 @@ function displayTasks() {
     if (filteredTasks.length === 0) {
 
         taskList.innerHTML = `
-            <p style="text-align:center; padding:30px; color:#777;">
+            <p style="
+                text-align:center;
+                padding:30px;
+                color:#777;
+            ">
                 No tasks found.
             </p>
         `;
 
         updateStats();
+
+        showDeadlineNotification();
+
         return;
     }
 
 
     filteredTasks.forEach(task => {
 
-        const originalIndex = tasks.indexOf(task);
+        const originalIndex =
+            tasks.indexOf(task);
 
-        const div = document.createElement("div");
+
+        const status =
+            getTaskStatus(task);
+
+
+        const div =
+            document.createElement("div");
+
 
         div.className = "task";
 
-        if (task.completed) {
+
+        if (status === "today") {
+            div.classList.add("today");
+        }
+
+
+        if (status === "overdue") {
+            div.classList.add("overdue");
+        }
+
+
+        if (status === "completed") {
             div.classList.add("completed");
+        }
+
+
+        let statusHTML = "";
+
+
+        if (status === "today") {
+
+            statusHTML = `
+                <div class="status today">
+                    🔔 Due Today
+                </div>
+            `;
+
+        }
+
+
+        if (status === "overdue") {
+
+            statusHTML = `
+                <div class="status overdue">
+                    ⚠️ Deadline Crossed
+                </div>
+            `;
+
+        }
+
+
+        if (status === "completed") {
+
+            statusHTML = `
+                <div class="status completed">
+                    ✅ Completed
+                </div>
+            `;
+
         }
 
 
@@ -88,15 +243,24 @@ function displayTasks() {
 
                 <div class="task-details">
 
-                    📂 ${task.category}
+                    📂 ${escapeHTML(task.category)}
 
-                    ${task.date ? ` | 📅 ${task.date}` : ""}
+                    ${
+                        task.date
+                        ? ` | 📅 ${task.date}`
+                        : ""
+                    }
 
-                    <span class="priority ${task.priority.toLowerCase()}">
-                        ${task.priority}
+                    <span class="
+                        priority
+                        ${task.priority.toLowerCase()}
+                    ">
+                        ${escapeHTML(task.priority)}
                     </span>
 
                 </div>
+
+                ${statusHTML}
 
             </div>
 
@@ -106,22 +270,46 @@ function displayTasks() {
                 <button
                     class="complete-btn"
                     onclick="completeTask(${originalIndex})">
+
                     ✓
+
                 </button>
+
 
                 <button
                     class="edit-btn"
                     onclick="editTask(${originalIndex})">
+
                     ✏️
+
                 </button>
+
+
+                ${
+                    task.date
+                    ? `
+                    <button
+                        class="email-btn"
+                        onclick="sendEmail(${originalIndex})">
+
+                        📧
+
+                    </button>
+                    `
+                    : ""
+                }
+
 
                 <button
                     class="delete-btn"
                     onclick="deleteTask(${originalIndex})">
+
                     🗑️
+
                 </button>
 
             </div>
+
         `;
 
 
@@ -131,6 +319,8 @@ function displayTasks() {
 
 
     updateStats();
+
+    showDeadlineNotification();
 }
 
 
@@ -138,7 +328,9 @@ function displayTasks() {
 
 function addTask() {
 
-    const text = taskInput.value.trim();
+    const text =
+        taskInput.value.trim();
+
 
     if (text === "") {
 
@@ -152,11 +344,14 @@ function addTask() {
 
         text: text,
 
-        category: categoryInput.value,
+        category:
+            categoryInput.value,
 
-        priority: priorityInput.value,
+        priority:
+            priorityInput.value,
 
-        date: dateInput.value,
+        date:
+            dateInput.value,
 
         completed: false
 
@@ -165,11 +360,14 @@ function addTask() {
 
     tasks.push(newTask);
 
+
     saveTasks();
+
 
     taskInput.value = "";
 
     dateInput.value = "";
+
 
     displayTasks();
 }
@@ -182,7 +380,9 @@ function completeTask(index) {
     tasks[index].completed =
         !tasks[index].completed;
 
+
     saveTasks();
+
 
     displayTasks();
 }
@@ -192,13 +392,18 @@ function completeTask(index) {
 
 function deleteTask(index) {
 
-    if (confirm("Delete this task?")) {
+    if (
+        confirm(
+            "Delete this task?"
+        )
+    ) {
 
         tasks.splice(index, 1);
 
         saveTasks();
 
         displayTasks();
+
     }
 }
 
@@ -208,15 +413,24 @@ function deleteTask(index) {
 function editTask(index) {
 
     const newText =
-        prompt("Edit your task:", tasks[index].text);
+        prompt(
+            "Edit your task:",
+            tasks[index].text
+        );
 
-    if (newText !== null && newText.trim() !== "") {
 
-        tasks[index].text = newText.trim();
+    if (
+        newText !== null &&
+        newText.trim() !== ""
+    ) {
+
+        tasks[index].text =
+            newText.trim();
 
         saveTasks();
 
         displayTasks();
+
     }
 }
 
@@ -226,23 +440,27 @@ function editTask(index) {
 function clearTasks() {
 
     if (tasks.length === 0) {
-
         return;
     }
 
 
-    if (confirm("Are you sure you want to delete all tasks?")) {
+    if (
+        confirm(
+            "Are you sure you want to delete all tasks?"
+        )
+    ) {
 
         tasks = [];
 
         saveTasks();
 
         displayTasks();
+
     }
 }
 
 
-// Save tasks
+// Save
 
 function saveTasks() {
 
@@ -257,20 +475,206 @@ function saveTasks() {
 
 function updateStats() {
 
-    const total = tasks.length;
+    const total =
+        tasks.length;
+
 
     const completed =
-        tasks.filter(task => task.completed).length;
+        tasks.filter(
+            task => task.completed
+        ).length;
+
 
     const pending =
         total - completed;
 
 
-    totalTasks.textContent = total;
+    const overdue =
+        tasks.filter(
+            task =>
+                getTaskStatus(task) === "overdue"
+        ).length;
 
-    pendingTasks.textContent = pending;
 
-    completedTasks.textContent = completed;
+    totalTasks.textContent =
+        total;
+
+
+    pendingTasks.textContent =
+        pending;
+
+
+    completedTasks.textContent =
+        completed;
+
+
+    overdueTasks.textContent =
+        overdue;
+}
+
+
+// Deadline notification
+
+function showDeadlineNotification() {
+
+    const today =
+        getToday();
+
+
+    const dueToday =
+        tasks.filter(task => {
+
+            return (
+                task.date === today &&
+                !task.completed
+            );
+
+        });
+
+
+    const overdue =
+        tasks.filter(task => {
+
+            return (
+                task.date &&
+                task.date < today &&
+                !task.completed
+            );
+
+        });
+
+
+    if (dueToday.length > 0) {
+
+        const taskNames =
+            dueToday
+                .map(task => `"${task.text}"`)
+                .join(", ");
+
+
+        notification.className =
+            "notification show today";
+
+
+        notification.innerHTML = `
+            🔔 <strong>Deadline Reminder:</strong>
+            ${taskNames}
+            ${dueToday.length === 1 ? "is" : "are"}
+            due today!
+        `;
+
+
+        return;
+    }
+
+
+    if (overdue.length > 0) {
+
+        const taskNames =
+            overdue
+                .map(task => `"${task.text}"`)
+                .join(", ");
+
+
+        notification.className =
+            "notification show overdue";
+
+
+        notification.innerHTML = `
+            ⚠️ <strong>Deadline Crossed:</strong>
+            ${taskNames}
+            ${overdue.length === 1 ? "has" : "have"}
+            crossed the deadline.
+        `;
+
+
+        return;
+    }
+
+
+    notification.className =
+        "notification";
+
+    notification.innerHTML = "";
+}
+
+
+// Send email
+
+function sendEmail(index) {
+
+    const task =
+        tasks[index];
+
+
+    const status =
+        getTaskStatus(task);
+
+
+    let subject =
+        "Task Deadline Reminder";
+
+
+    let message = "";
+
+
+    if (status === "today") {
+
+        subject =
+            `Reminder: ${task.text} is due today`;
+
+        message =
+            `Hello,
+
+Your task "${task.text}" is due today.
+
+Category: ${task.category}
+Priority: ${task.priority}
+Deadline: ${task.date}
+
+Please complete your work before the deadline.
+
+Thank you.`;
+
+    } else if (status === "overdue") {
+
+        subject =
+            `Deadline Crossed: ${task.text}`;
+
+        message =
+            `Hello,
+
+Your task "${task.text}" has crossed its deadline.
+
+Category: ${task.category}
+Priority: ${task.priority}
+Deadline: ${task.date}
+
+Please complete the task as soon as possible.
+
+Thank you.`;
+
+    } else {
+
+        subject =
+            `Task Reminder: ${task.text}`;
+
+        message =
+            `Hello,
+
+This is a reminder for your task:
+
+"${task.text}"
+
+Deadline: ${task.date}
+
+Thank you.`;
+
+    }
+
+
+    window.location.href =
+        `mailto:?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(message)}`;
 }
 
 
@@ -308,26 +712,37 @@ taskInput.addEventListener(
 
 // Filters
 
-document.querySelectorAll(".filter").forEach(button => {
+document
+    .querySelectorAll(".filter")
+    .forEach(button => {
 
-    button.addEventListener("click", function() {
+        button.addEventListener(
+            "click",
+            function() {
 
-        document
-            .querySelectorAll(".filter")
-            .forEach(btn => btn.classList.remove("active"));
+                document
+                    .querySelectorAll(".filter")
+                    .forEach(btn =>
+                        btn.classList.remove("active")
+                    );
 
-        this.classList.add("active");
 
-        currentFilter = this.dataset.filter;
+                this.classList.add("active");
 
-        displayTasks();
+
+                currentFilter =
+                    this.dataset.filter;
+
+
+                displayTasks();
+
+            }
+        );
 
     });
 
-});
 
-
-// Clear button
+// Clear
 
 clearBtn.addEventListener(
     "click",
@@ -337,34 +752,52 @@ clearBtn.addEventListener(
 
 // Dark mode
 
-themeBtn.addEventListener("click", function() {
+themeBtn.addEventListener(
+    "click",
+    function() {
 
-    document.body.classList.toggle("dark");
+        document.body.classList.toggle("dark");
 
-    if (document.body.classList.contains("dark")) {
 
-        themeBtn.textContent = "☀️";
+        if (
+            document.body.classList.contains("dark")
+        ) {
 
-        localStorage.setItem("theme", "dark");
+            themeBtn.textContent =
+                "☀️";
 
-    } else {
+            localStorage.setItem(
+                "theme",
+                "dark"
+            );
 
-        themeBtn.textContent = "🌙";
+        } else {
 
-        localStorage.setItem("theme", "light");
+            themeBtn.textContent =
+                "🌙";
+
+            localStorage.setItem(
+                "theme",
+                "light"
+            );
+
+        }
 
     }
+);
 
-});
 
+// Load theme
 
-// Load saved theme
-
-if (localStorage.getItem("theme") === "dark") {
+if (
+    localStorage.getItem("theme")
+    === "dark"
+) {
 
     document.body.classList.add("dark");
 
-    themeBtn.textContent = "☀️";
+    themeBtn.textContent =
+        "☀️";
 }
 
 
@@ -372,14 +805,16 @@ if (localStorage.getItem("theme") === "dark") {
 
 function escapeHTML(text) {
 
-    const div = document.createElement("div");
+    const div =
+        document.createElement("div");
 
-    div.textContent = text;
+    div.textContent =
+        text;
 
     return div.innerHTML;
 }
 
 
-// Start application
+// Start
 
 displayTasks();
