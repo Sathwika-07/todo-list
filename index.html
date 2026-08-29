@@ -3,27 +3,119 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>To-Do List</title>
+
+    <title>Task Manager</title>
+
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-    <div class="container">
-        <h1>📝 My To-Do List</h1>
+    <div class="app">
 
-        <div class="input-box">
-            <input type="text" id="taskInput" placeholder="Enter a task...">
-            <button onclick="addTask()">Add</button>
+        <!-- Header -->
+        <header>
+            <div>
+                <h1>✅ Task Manager</h1>
+                <p>Organize your work and stay productive</p>
+            </div>
+
+            <button id="themeBtn" class="theme-btn">🌙</button>
+        </header>
+
+
+        <!-- Search -->
+        <div class="search-box">
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="🔍 Search tasks..."
+            >
         </div>
 
-        <ul id="taskList"></ul>
 
-        <button class="clear-btn" onclick="clearTasks()">
-            Clear All
+        <!-- Add Task -->
+        <div class="task-form">
+
+            <input
+                type="text"
+                id="taskInput"
+                placeholder="Enter a task..."
+            >
+
+            <select id="categoryInput">
+                <option value="College">College</option>
+                <option value="Work">Work</option>
+                <option value="Personal">Personal</option>
+                <option value="Other">Other</option>
+            </select>
+
+            <select id="priorityInput">
+                <option value="Low">Low Priority</option>
+                <option value="Medium" selected>Medium Priority</option>
+                <option value="High">High Priority</option>
+            </select>
+
+            <input type="date" id="dateInput">
+
+            <button id="addBtn">+ Add Task</button>
+
+        </div>
+
+
+        <!-- Filters -->
+        <div class="filters">
+
+            <button class="filter active" data-filter="all">
+                All
+            </button>
+
+            <button class="filter" data-filter="pending">
+                Pending
+            </button>
+
+            <button class="filter" data-filter="completed">
+                Completed
+            </button>
+
+        </div>
+
+
+        <!-- Tasks -->
+        <div id="taskList" class="task-list"></div>
+
+
+        <!-- Statistics -->
+        <div class="stats">
+
+            <div class="stat">
+                <h3 id="totalTasks">0</h3>
+                <p>Total Tasks</p>
+            </div>
+
+            <div class="stat">
+                <h3 id="pendingTasks">0</h3>
+                <p>Pending</p>
+            </div>
+
+            <div class="stat">
+                <h3 id="completedTasks">0</h3>
+                <p>Completed</p>
+            </div>
+
+        </div>
+
+
+        <!-- Clear -->
+        <button id="clearBtn" class="clear-btn">
+            🗑️ Clear All Tasks
         </button>
+
     </div>
 
+
+    <!-- JavaScript -->
     <script src="script.js"></script>
+
 </body>
 </html>
